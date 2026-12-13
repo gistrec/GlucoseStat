@@ -2002,16 +2002,21 @@ export function showTip(clientX) {
        Допуск как у событий дорожек (900 с), а не как у кольца (150 с): кольцо
        стоит на самом замере сенсора, секунда в секунду, а сверку человек
        датирует руками — кнопками «±15 мин» под записью в боте. К тому же ромб
-       шириной в десяток пикселей нужно ещё поймать курсором, и получас на
-       суточном окне — это как раз его ширина.
+       шириной в десяток пикселей нужно ещё поймать курсором: на неделе 900 с —
+       меньше пикселя, поэтому допуск не уже самого ромба.
 
        Расхождение с сенсором считается здесь, а не читается с холста: две
        фигуры в пяти пикселях друг от друга глазом не вычитаются, а весь смысл
        записи ровно в этой разнице. Сенсор берётся по времени самой сверки, не
        по положению курсора: иначе «расхождение» мерялось бы от той точки
        кривой, на которую случайно навели. */
-    for (const sugar of state.geometry.sugars || []) {
-        if (Math.abs(sugar.t - state.hoverTime) > 900) continue;
+    const geometry = state.geometry;
+    const sugarReach = Math.max(
+        900,
+        (SUGAR_RADIUS * geometry.spanSeconds) / (geometry.right - geometry.left)
+    );
+    for (const sugar of geometry.sugars || []) {
+        if (Math.abs(sugar.t - state.hoverTime) > sugarReach) continue;
 
         let text = `Глюкометр ${formatMmol(sugar.mgdl)} ${SERIES.sugar.unit}`;
         const sensor = nearestPoint(sugar.t);
