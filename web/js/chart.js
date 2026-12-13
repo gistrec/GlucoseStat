@@ -644,6 +644,8 @@ export function drawChart() {
                   // прогноз читался бы как «дальше неизвестно», а не «выше».
                   ...(tail ? tail.points.map((point) => toMmol(point.mgdl)) : []),
                   ...(fall ? [toMmol(fall.to.mgdl)] : []),
+                  // Сверка выше или ниже кривой — тоже в кадре, иначе ромб уходит за рамку.
+                  ...sugars.map((sugar) => toMmol(sugar.mgdl)),
               ]
     );
 
