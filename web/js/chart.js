@@ -1156,14 +1156,12 @@ export function seriesArtifacts() {
     return state.snapshot.artifacts.filter((artifact) => artifact.t >= startTime);
 }
 
-/* Сверки глюкометром — на обоих почасовых окнах, не только на суточном.
-   Кольца шума страница оставила суточному виду как редкую деталь, но у сверки
-   задача другая: её записывают, чтобы объяснить конкретный провал, и на окне
-   «а что было ровно сутки назад» она обязана стоять рядом с ним. Их считанные
-   штуки в сутки — в полосу они не сливаются. На месячном и недельном окне
-   ромб размером с провал соврал бы о точности, поэтому там их нет вовсе. */
+/* Сверки глюкометром — на почасовых окнах и на неделе: их считанные штуки в
+   сутки, в полосу они не сливаются (SUGAR_WINDOW в publish.py). */
+const SUGAR_RANGES = new Set([...HOURLY_RANGES, "week"]);
+
 export function seriesSugars() {
-    if (!HOURLY_RANGES.has(state.activeRange) || !state.snapshot.sugars) return [];
+    if (!SUGAR_RANGES.has(state.activeRange) || !state.snapshot.sugars) return [];
 
     const startTime = state.snapshot.generated_at - SPAN_SECONDS[state.activeRange];
     return state.snapshot.sugars.filter((sugar) => sugar.t >= startTime);

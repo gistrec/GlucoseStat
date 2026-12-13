@@ -793,15 +793,22 @@ class TestSugars:
         assert snapshot["stats"]["day"]["max"] == 60.0
         assert all(point[1] == 60 for point in snapshot["series"]["day"]["points"])
 
-    def test_an_older_reading_is_out_of_the_window(self):
-        """Окно то же, что у событий: сверки рисуются на тех же почасовых
-        панелях, и своя константа разъехалась бы с ними при первой правке."""
+    def test_the_week_window_keeps_older_readings(self):
+        """Сверки стоят и на недельном окне: шестидневная в снимке, восьмидневной нет."""
 
         snapshot = build_snapshot(
-            [], [], BASE, fingersticks=[(self.moment(3 * 24 * 3600), 93.7)]
+            [],
+            [],
+            BASE,
+            fingersticks=[
+                (self.moment(8 * 24 * 3600), 80.0),
+                (self.moment(6 * 24 * 3600), 93.7),
+            ],
         )
 
-        assert snapshot["sugars"] == []
+        assert snapshot["sugars"] == [
+            {"t": unix(self.moment(6 * 24 * 3600)), "mgdl": 93.7}
+        ]
 
     def test_no_readings_is_an_empty_list(self):
         """Не отсутствующий ключ: страница читает ``snapshot.sugars`` и на

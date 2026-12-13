@@ -186,7 +186,7 @@ Only the 24- and 48-hour windows show them. A month holds a hundred marks, and t
 
 A `fingerstick` entry is a blood reading from a meter, logged in the bot with `/sugar 5,2`.
 
-It is not a lane and not a series: it measures the same quantity as the curve, in the same units, so it sits on the curve itself. It is drawn as a diamond at its own value, next to the sensor point it disagrees with. A second scale, or a lane of its own below, would break what is worth seeing here: the gap between them.
+It is not a lane and not a series: it measures the same quantity as the curve, in the same units, so it sits on the curve itself. It is drawn as a diamond at its own value, next to the sensor point it disagrees with, on the 24-hour, 48-hour and 7-day charts. A second scale, or a lane of its own below, would break what is worth seeing here: the gap between them.
 
 It never joins the sensor series. Time in range, AGP, the night summary and the meal review are all computed from the sensor alone: blood and interstitial fluid are different measurements, and averaging them would make all four numbers quietly untrue.
 
